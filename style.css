@@ -1,0 +1,115 @@
+/* Colors */
+:root {
+  color-scheme: light;
+  --bg: #f5f8f7;
+  --text: #173235;
+  --brand: #0f5257;
+  --on-brand: #ffffff;
+  --accent: #f2b134;
+  --line: #c9d9d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0e1f21;
+    --text: #e3eeec;
+    --brand: #16454a;
+    --line: #2c4a4d;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.15;
+}
+
+a { color: inherit; }
+a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Header and navigation */
+header {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-bottom: 8px solid var(--accent);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 1.25rem 1.5rem;
+}
+
+nav a { text-decoration: none; font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+
+.intro {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+h1 { font-size: clamp(2.75rem, 10vw, 5.5rem); font-weight: 800; }
+.intro p { max-width: 32rem; margin-top: 1rem; font-size: 1.15rem; }
+
+/* Sections: heading on the left, content on the right */
+main { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+
+section {
+  display: flex;
+  gap: 2rem;
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+section:last-child { border-bottom: none; }
+h2 { flex: 0 0 13rem; font-size: 1.75rem; }
+section > div, section > address, .skill-list { flex: 1; }
+p + p, article + article { margin-top: 1rem; }
+address { font-style: normal; overflow-wrap: anywhere; }
+
+/* Skills */
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.skill-list li {
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+}
+
+footer {
+  background: var(--brand);
+  color: var(--on-brand);
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* Small screens */
+@media (max-width: 640px) {
+  nav ul { justify-content: center; gap: 1.25rem; }
+  .intro { padding: 2.5rem 1.5rem; }
+  section { flex-direction: column; gap: 1rem; }
+  h2 { flex-basis: auto; }
+}
